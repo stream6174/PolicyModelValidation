@@ -1,8 +1,7 @@
-The paper(https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1012899) proposes a computational framework in which climbing fibers (CFs) convey predictive reward-prediction errors (RPEs), which guide different populations of Purkinje cells to learn context-specific motor responses. Q-learning is implemented to realize it.
+The paper(https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1012899) proposes a computational framework in which climbing fibers (CFs) convey predictive reward-prediction errors (RPEs), which guide different populations of Purkinje cells to learn context-specific motor responses. Q-learning is implemented to estimate reward expectations and reward-prediction errors from mouse behavioral data.Two-photon calcium imaging, tensor component analysis (TCA), partial least squares (PLS) regression, and sparse canonical correlation analysis (sCCA) are used to investigate how climbing fiber activity relates to reinforcement-learning variables.3. A spiking neural network of the cerebellum is constructed to demonstrate how reward-related signals can drive modular, context-specific learning. As the Q-learning capture the mouse learning strategies by the rewards and penalty step by step, the probability correction could be arbitrary in each step, we choose to compute probability at each step to formulate a policy model which could validate the Q-learning results.
 
 In this project, we adopted policy model to test the internal signal explains the TC1-TC4 consistently with the Q-learning method. The Policy model computes the probability of licking from the difference between action values:
 
 P(lick | s) = σ(θₛ / τ)
 
-This model maintains a Bernoulli policy for each cue and updates its policy logits online using a reinfroce-style score-function update. A cue-specific learned reward baseline
-reduces the scale of the policy update.
+This model maintains a Bernoulli policy for each cue and updates its policy logits online using a reinfroce-style score-function update. A cue-specific learned reward baseline reduces the scale of the policy update.
